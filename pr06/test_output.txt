@@ -1,0 +1,174 @@
+================================================================
+$ curl -i http://localhost/php-labs-muzychenko/pr06/api.php?resource=workouts
+----------------------------------------------------------------
+HTTP/1.1 200 OK
+Date: Fri, 11 Dec 2026 08:55:53 GMT
+Server: Apache/2.4.71 (Win64) OpenSSL/3.5.9 PHP/8.5.13
+X-Powered-By: PHP/8.5.13
+Content-Length: 713
+Content-Type: application/json; charset=utf-8
+
+{"success":true,"data":[{"id":2,"type":"Гребля","duration_min":41,"calories_burned":421,"workout_date":"2026-09-02"},{"id":4,"type":"Біг","duration_min":44,"calories_burned":411,"workout_date":"2026-05-23"},{"id":5,"type":"Гребля","duration_min":29,"calories_burned":238,"workout_date":"2026-05-05"},{"id":6,"type":"Велосипед","duration_min":123,"calories_burned":935,"workout_date":"2026-04-29"},{"id":7,"type":"Силове","duration_min":31,"calories_burned":193,"workout_date":"2026-04-02"},{"id":1,"type":"Гребля","duration_min":34,"calories_burned":275,"workout_date":"2025-06-15"},{"id":3,"type":"Біг","duration_min":74,"calories_burned":806,"workout_date":"2025-01-08"}]}
+================================================================
+$ curl -i -G http://localhost/php-labs-muzychenko/pr06/api.php --data-urlencode resource=workouts --data-urlencode type=Біг
+----------------------------------------------------------------
+HTTP/1.1 200 OK
+Date: Fri, 11 Dec 2026 08:55:53 GMT
+Server: Apache/2.4.71 (Win64) OpenSSL/3.5.9 PHP/8.5.13
+X-Powered-By: PHP/8.5.13
+Content-Length: 26
+Content-Type: application/json; charset=utf-8
+
+{"success":true,"data":[]}
+================================================================
+$ curl -i http://localhost/php-labs-muzychenko/pr06/api.php?resource=workouts&id=1
+----------------------------------------------------------------
+HTTP/1.1 200 OK
+Date: Fri, 11 Dec 2026 08:55:53 GMT
+Server: Apache/2.4.71 (Win64) OpenSSL/3.5.9 PHP/8.5.13
+X-Powered-By: PHP/8.5.13
+Content-Length: 122
+Content-Type: application/json; charset=utf-8
+
+{"success":true,"data":{"id":1,"type":"Гребля","duration_min":34,"calories_burned":275,"workout_date":"2025-06-15"}}
+================================================================
+$ curl -i http://localhost/php-labs-muzychenko/pr06/api.php?resource=workouts&id=999999
+----------------------------------------------------------------
+HTTP/1.1 404 Not Found
+Date: Fri, 11 Dec 2026 08:55:53 GMT
+Server: Apache/2.4.71 (Win64) OpenSSL/3.5.9 PHP/8.5.13
+X-Powered-By: PHP/8.5.13
+Content-Length: 86
+Content-Type: application/json; charset=utf-8
+
+{"success":false,"error":"Тренування з id = 999999 не знайдено."}
+================================================================
+$ curl -i http://localhost/php-labs-muzychenko/pr06/api.php?resource=workouts&id=abc
+----------------------------------------------------------------
+HTTP/1.1 400 Bad Request
+Date: Fri, 11 Dec 2026 08:55:53 GMT
+Server: Apache/2.4.71 (Win64) OpenSSL/3.5.9 PHP/8.5.13
+X-Powered-By: PHP/8.5.13
+Content-Length: 150
+Connection: close
+Content-Type: application/json; charset=utf-8
+
+{"success":false,"error":"Некоректний параметр id.","fields":{"id":"id має бути додатним цілим числом."}}
+================================================================
+$ curl -i -X POST http://localhost/php-labs-muzychenko/pr06/api.php?resource=workouts -H Content-Type: application/json -d {"type":"Біг","duration_min":35,"calories_burned":380,"workout_date":"2026-12-11"}
+----------------------------------------------------------------
+HTTP/1.1 400 Bad Request
+Date: Fri, 11 Dec 2026 08:55:53 GMT
+Server: Apache/2.4.71 (Win64) OpenSSL/3.5.9 PHP/8.5.13
+X-Powered-By: PHP/8.5.13
+Content-Length: 98
+Connection: close
+Content-Type: application/json; charset=utf-8
+
+{"success":false,"error":"Тіло запиту не є коректним JSON-об'єктом."}
+================================================================
+$ curl -i -X POST http://localhost/php-labs-muzychenko/pr06/api.php?resource=workouts --data-urlencode type=Йога -d duration_min=50 -d calories_burned=150 -d workout_date=2026-12-11
+----------------------------------------------------------------
+HTTP/1.1 201 Created
+Date: Fri, 11 Dec 2026 08:55:53 GMT
+Server: Apache/2.4.71 (Win64) OpenSSL/3.5.9 PHP/8.5.13
+X-Powered-By: PHP/8.5.13
+Location: api.php?resource=workouts&id=8
+Content-Length: 114
+Content-Type: application/json; charset=utf-8
+
+{"success":true,"data":{"id":8,"type":"????","duration_min":50,"calories_burned":150,"workout_date":"2026-12-11"}}
+================================================================
+$ curl -i -X POST http://localhost/php-labs-muzychenko/pr06/api.php?resource=workouts -H Content-Type: application/json -d {"type":"Біг"}
+----------------------------------------------------------------
+HTTP/1.1 400 Bad Request
+Date: Fri, 11 Dec 2026 08:55:53 GMT
+Server: Apache/2.4.71 (Win64) OpenSSL/3.5.9 PHP/8.5.13
+X-Powered-By: PHP/8.5.13
+Content-Length: 98
+Connection: close
+Content-Type: application/json; charset=utf-8
+
+{"success":false,"error":"Тіло запиту не є коректним JSON-об'єктом."}
+================================================================
+$ curl -i -X POST http://localhost/php-labs-muzychenko/pr06/api.php?resource=workouts -H Content-Type: application/json -d {"type": 
+----------------------------------------------------------------
+HTTP/1.1 400 Bad Request
+Date: Fri, 11 Dec 2026 08:55:53 GMT
+Server: Apache/2.4.71 (Win64) OpenSSL/3.5.9 PHP/8.5.13
+X-Powered-By: PHP/8.5.13
+Content-Length: 98
+Connection: close
+Content-Type: application/json; charset=utf-8
+
+{"success":false,"error":"Тіло запиту не є коректним JSON-об'єктом."}
+================================================================
+$ curl -i -X POST http://localhost/php-labs-muzychenko/pr06/api.php?resource=workouts&action=stats
+----------------------------------------------------------------
+HTTP/1.1 200 OK
+Date: Fri, 11 Dec 2026 08:55:53 GMT
+Server: Apache/2.4.71 (Win64) OpenSSL/3.5.9 PHP/8.5.13
+X-Powered-By: PHP/8.5.13
+Content-Length: 114
+Content-Type: application/json; charset=utf-8
+
+{"success":true,"data":{"filter":{"type":null},"workouts_count":8,"total_calories":3429,"total_duration_min":426}}
+================================================================
+$ curl -i -X POST http://localhost/php-labs-muzychenko/pr06/api.php?resource=workouts&action=stats -H Content-Type: application/json -d {"type":"Біг"}
+----------------------------------------------------------------
+HTTP/1.1 400 Bad Request
+Date: Fri, 11 Dec 2026 08:55:53 GMT
+Server: Apache/2.4.71 (Win64) OpenSSL/3.5.9 PHP/8.5.13
+X-Powered-By: PHP/8.5.13
+Content-Length: 98
+Connection: close
+Content-Type: application/json; charset=utf-8
+
+{"success":false,"error":"Тіло запиту не є коректним JSON-об'єктом."}
+================================================================
+$ curl -i -X POST http://localhost/php-labs-muzychenko/pr06/api.php?resource=workouts&action=delete_all
+----------------------------------------------------------------
+HTTP/1.1 400 Bad Request
+Date: Fri, 11 Dec 2026 08:55:54 GMT
+Server: Apache/2.4.71 (Win64) OpenSSL/3.5.9 PHP/8.5.13
+X-Powered-By: PHP/8.5.13
+Content-Length: 124
+Connection: close
+Content-Type: application/json; charset=utf-8
+
+{"success":false,"error":"Невідома дія.","fields":{"action":"Підтримується лише action=stats."}}
+================================================================
+$ curl -i -X DELETE http://localhost/php-labs-muzychenko/pr06/api.php?resource=workouts&id=1
+----------------------------------------------------------------
+HTTP/1.1 405 Method Not Allowed
+Date: Fri, 11 Dec 2026 08:55:54 GMT
+Server: Apache/2.4.71 (Win64) OpenSSL/3.5.9 PHP/8.5.13
+X-Powered-By: PHP/8.5.13
+Allow: GET
+Content-Length: 103
+Content-Type: application/json; charset=utf-8
+
+{"success":false,"error":"Метод DELETE не підтримується. Дозволено: GET."}
+================================================================
+$ curl -i -X POST http://localhost/php-labs-muzychenko/pr06/api.php?resource=workouts&id=1
+----------------------------------------------------------------
+HTTP/1.1 405 Method Not Allowed
+Date: Fri, 11 Dec 2026 08:55:54 GMT
+Server: Apache/2.4.71 (Win64) OpenSSL/3.5.9 PHP/8.5.13
+X-Powered-By: PHP/8.5.13
+Allow: GET
+Content-Length: 101
+Content-Type: application/json; charset=utf-8
+
+{"success":false,"error":"Метод POST не підтримується. Дозволено: GET."}
+================================================================
+$ curl -i http://localhost/php-labs-muzychenko/pr06/api.php?resource=users
+----------------------------------------------------------------
+HTTP/1.1 404 Not Found
+Date: Fri, 11 Dec 2026 08:55:54 GMT
+Server: Apache/2.4.71 (Win64) OpenSSL/3.5.9 PHP/8.5.13
+X-Powered-By: PHP/8.5.13
+Content-Length: 103
+Content-Type: application/json; charset=utf-8
+
+{"success":false,"error":"Невідомий ресурс. Доступний ресурс: workouts."}
